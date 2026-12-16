@@ -1,0 +1,4 @@
+# Librerías de la app cliente (app_cliente.py) · sesión 9 · Python 3.13
+# No incluye TensorFlow ni el modelo: la app solo habla con la API por HTTP.
+streamlit==1.68.0
+requests==2.34.2

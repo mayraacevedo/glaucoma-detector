@@ -1,0 +1,8 @@
+# Probado con Python 3.13 (Streamlit Community Cloud → Advanced settings → Python 3.13)
+streamlit>=1.40
+tensorflow==2.22.0
+tf-keras==2.22.0
+pillow
+numpy
+pandas
+altair

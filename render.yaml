@@ -1,0 +1,30 @@
+# render.yaml · "infraestructura como código" 
+# Describe los dos servicios de glaucoma_detector en Render. En el dashboard: New → Blueprint → elige tu fork.
+# Es la alternativa automática a crear cada servicio a mano (que es lo que hacemos en clase).
+services:
+  # 1 · Servicio de inferencia: FastAPI + modelo .tflite
+  - type: web
+    name: glaucoma_detector-api
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements-api.txt
+    startCommand: uvicorn api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /salud
+    autoDeploy: true
+    envVars:
+      - key: VERSION_MODELO     # v1, v2 o v3: la versión que se usa si la petición no pide otra
+        value: v1
+
+  # 2 · App cliente: Streamlit sin modelo, que le habla a la API por HTTP
+  - type: web
+    name: glaucoma_detector-web
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements-cliente.txt
+    startCommand: streamlit run app_cliente.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    autoDeploy: true
+    envVars:
+      - key: API_URL            # Render te la pide al crear el Blueprint: pega la URL de glaucoma_detector-api
+        sync: false
